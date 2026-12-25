@@ -19,10 +19,9 @@ public record CustomerOrderResponse(
   public static CustomerOrderResponse from(Order order) {
     Set<OrderItem> items =
         order.getItems().stream()
-            .map(
-                orderItem ->
-                    new OrderItem(
-                        orderItem.getDishName(), orderItem.getDishPrice(), orderItem.getQuantity()))
+            .map(orderItem ->
+                new OrderItem(
+                    orderItem.getDishName(), orderItem.getDishPrice(), orderItem.getQuantity()))
             .collect(Collectors.toSet());
 
     return new CustomerOrderResponse(

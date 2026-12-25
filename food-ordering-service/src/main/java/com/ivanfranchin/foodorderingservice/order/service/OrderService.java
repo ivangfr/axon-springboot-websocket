@@ -30,13 +30,12 @@ public class OrderService {
         restaurantService.validateAndGetRestaurant(request.restaurantId().toString());
     Set<OrderItem> items =
         request.items().stream()
-            .map(
-                i -> {
-                  Dish dish =
-                      restaurantService.validateAndGetRestaurantDish(
-                          restaurant.getId(), i.dishId().toString());
-                  return new OrderItem(dish.getId(), dish.getName(), dish.getPrice(), i.quantity());
-                })
+            .map(i -> {
+              Dish dish =
+                  restaurantService.validateAndGetRestaurantDish(
+                      restaurant.getId(), i.dishId().toString());
+              return new OrderItem(dish.getId(), dish.getName(), dish.getPrice(), i.quantity());
+            })
             .collect(Collectors.toSet());
 
     String id = UUID.randomUUID().toString();

@@ -49,10 +49,8 @@ public class OrderRepositoryProjector {
     order.setCreatedAt(event.getCreatedAt());
     order.setItems(
         event.getItems().stream()
-            .map(
-                i ->
-                    new OrderItem(
-                        i.getDishId(), i.getDishName(), i.getDishPrice(), i.getQuantity()))
+            .map(i ->
+                new OrderItem(i.getDishId(), i.getDishName(), i.getDishPrice(), i.getQuantity()))
             .collect(Collectors.toSet()));
     orderRepository.save(order);
   }

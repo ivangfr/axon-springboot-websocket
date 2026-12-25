@@ -74,10 +74,8 @@ public class OrderAggregate {
     this.restaurantName = event.getRestaurantName();
     this.items =
         event.getItems().stream()
-            .map(
-                i ->
-                    new OrderItem(
-                        i.getDishId(), i.getDishName(), i.getDishPrice(), i.getQuantity()))
+            .map(i ->
+                new OrderItem(i.getDishId(), i.getDishName(), i.getDishPrice(), i.getQuantity()))
             .collect(Collectors.toSet());
   }
 }

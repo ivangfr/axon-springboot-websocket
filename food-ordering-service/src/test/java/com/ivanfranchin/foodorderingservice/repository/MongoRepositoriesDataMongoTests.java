@@ -23,7 +23,7 @@ import org.springframework.boot.testcontainers.context.ImportTestcontainers;
 
 @DataMongoTest
 @ImportTestcontainers(MongoDBTestcontainers.class)
-class MongoRepositoriesDataMongoTest {
+class MongoRepositoriesDataMongoTests {
 
   @Autowired private CustomerRepository customerRepository;
 

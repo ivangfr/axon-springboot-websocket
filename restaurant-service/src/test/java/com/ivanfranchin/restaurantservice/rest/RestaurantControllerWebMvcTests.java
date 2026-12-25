@@ -39,7 +39,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
 @WebMvcTest(RestaurantController.class)
-class RestaurantControllerWebMvcTest {
+class RestaurantControllerWebMvcTests {
 
   @Autowired private MockMvc mockMvc;
 

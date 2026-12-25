@@ -21,7 +21,7 @@ import org.springframework.boot.test.json.JacksonTester;
 import org.springframework.boot.test.json.JsonContent;
 
 @JsonTest
-class CustomerDtoJsonTest {
+class CustomerDtoJsonTests {
 
   @Autowired private JacksonTester<AddCustomerRequest> addCustomerRequestJson;
 

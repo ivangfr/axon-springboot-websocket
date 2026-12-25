@@ -12,7 +12,7 @@ import org.axonframework.test.aggregate.FixtureConfiguration;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-class CustomerAggregateTest {
+class CustomerAggregateTests {
 
   private FixtureConfiguration<CustomerAggregate> fixture;
 

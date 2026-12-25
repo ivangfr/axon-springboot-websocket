@@ -17,7 +17,7 @@ import org.axonframework.test.aggregate.FixtureConfiguration;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-class OrderAggregateTest {
+class OrderAggregateTests {
 
   private FixtureConfiguration<OrderAggregate> fixture;
 

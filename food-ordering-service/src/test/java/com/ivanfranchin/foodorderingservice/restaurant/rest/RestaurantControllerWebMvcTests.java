@@ -18,7 +18,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(RestaurantController.class)
-class RestaurantControllerWebMvcTest {
+class RestaurantControllerWebMvcTests {
 
   @Autowired private MockMvc mockMvc;
 
