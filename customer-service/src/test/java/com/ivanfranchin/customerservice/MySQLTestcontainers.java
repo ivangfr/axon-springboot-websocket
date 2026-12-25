@@ -8,7 +8,7 @@ public interface MySQLTestcontainers {
 
   @Container @ServiceConnection
   MySQLContainer mySQLContainer =
-      new MySQLContainer("mysql:9.7.1")
+      new MySQLContainer("mysql:9.7.4")
           .withUrlParam("characterEncoding", "UTF-8")
           .withUrlParam("serverTimezone", "UTC");
 }
