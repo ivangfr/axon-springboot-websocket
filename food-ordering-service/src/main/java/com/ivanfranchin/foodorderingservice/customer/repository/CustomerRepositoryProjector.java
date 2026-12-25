@@ -31,12 +31,11 @@ public class CustomerRepositoryProjector {
     log.info("<=[E] Received an event: {}", event);
     customerRepository
         .findById(event.getId())
-        .ifPresent(
-            c -> {
-              c.setName(event.getName() == null ? c.getName() : event.getName());
-              c.setAddress(event.getAddress() == null ? c.getAddress() : event.getAddress());
-              customerRepository.save(c);
-            });
+        .ifPresent(c -> {
+          c.setName(event.getName() == null ? c.getName() : event.getName());
+          c.setAddress(event.getAddress() == null ? c.getAddress() : event.getAddress());
+          customerRepository.save(c);
+        });
   }
 
   @EventHandler

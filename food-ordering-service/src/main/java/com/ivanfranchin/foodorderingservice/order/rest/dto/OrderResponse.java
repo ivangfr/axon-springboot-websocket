@@ -24,13 +24,12 @@ public record OrderResponse(
   public static OrderResponse from(Order order) {
     Set<OrderItem> items =
         order.getItems().stream()
-            .map(
-                orderItem ->
-                    new OrderItem(
-                        orderItem.getDishId(),
-                        orderItem.getDishName(),
-                        orderItem.getDishPrice(),
-                        orderItem.getQuantity()))
+            .map(orderItem ->
+                new OrderItem(
+                    orderItem.getDishId(),
+                    orderItem.getDishName(),
+                    orderItem.getDishPrice(),
+                    orderItem.getQuantity()))
             .collect(Collectors.toSet());
 
     return new OrderResponse(

@@ -25,7 +25,7 @@
         <url/>
     </scm>
     <properties>
-        <axon.version>4.13.1</axon.version>
+        <axon.version>4.13.3</axon.version>
         <axon-event-commons.version>1.0.0</axon-event-commons.version>
     </properties>
     <dependencies>
@@ -133,14 +133,6 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
-                <configuration>
-                    <excludes>
-                        <exclude>
-                            <groupId>org.projectlombok</groupId>
-                            <artifactId>lombok</artifactId>
-                        </exclude>
-                    </excludes>
-                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

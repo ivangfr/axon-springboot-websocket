@@ -44,12 +44,12 @@ class FoodOrderingDtoJsonTest {
   void testCreateOrderRequestDeserialization() throws Exception {
     String content =
         """
-                {
-                    "customerId": "550e8400-e29b-41d4-a716-446655440000",
-                    "restaurantId": "550e8400-e29b-41d4-a716-446655440001",
-                    "items": [{"dishId": "550e8400-e29b-41d4-a716-446655440002", "quantity": 2}]
-                }
-                """;
+        {
+            "customerId": "550e8400-e29b-41d4-a716-446655440000",
+            "restaurantId": "550e8400-e29b-41d4-a716-446655440001",
+            "items": [{"dishId": "550e8400-e29b-41d4-a716-446655440002", "quantity": 2}]
+        }
+        """;
     CreateOrderRequest request = createOrderRequestJson.parseObject(content);
     assertThat(request.customerId()).isNotNull();
     assertThat(request.restaurantId()).isNotNull();
@@ -128,21 +128,21 @@ class FoodOrderingDtoJsonTest {
   void testOrderCreatedEventDeserialization() throws Exception {
     String content =
         """
-                {
-                    "id": "o1",
-                    "customerId": "c1",
-                    "customerName": "John",
-                    "customerAddress": "123 Main St",
-                    "restaurantId": "r1",
-                    "restaurantName": "Pizza Hut",
-                    "status": "CREATED",
-                    "total": 13.98,
-                    "createdAt": "2025-01-15T10:30:00Z",
-                    "items": [
-                        {"dishId": "d1", "dishName": "Pizza Margherita", "dishPrice": 6.99, "quantity": 2}
-                    ]
-                }
-                """;
+        {
+            "id": "o1",
+            "customerId": "c1",
+            "customerName": "John",
+            "customerAddress": "123 Main St",
+            "restaurantId": "r1",
+            "restaurantName": "Pizza Hut",
+            "status": "CREATED",
+            "total": 13.98,
+            "createdAt": "2025-01-15T10:30:00Z",
+            "items": [
+                {"dishId": "d1", "dishName": "Pizza Margherita", "dishPrice": 6.99, "quantity": 2}
+            ]
+        }
+        """;
     OrderCreatedEvent event = orderCreatedEventJson.parseObject(content);
     assertThat(event.getId()).isEqualTo("o1");
     assertThat(event.getCustomerId()).isEqualTo("c1");

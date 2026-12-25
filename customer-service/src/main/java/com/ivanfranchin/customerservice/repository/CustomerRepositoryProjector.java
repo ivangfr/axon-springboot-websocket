@@ -59,12 +59,11 @@ public class CustomerRepositoryProjector {
     log.info("<=[E] Received an event: {}", event);
     customerRepository
         .findById(event.getId())
-        .ifPresent(
-            c -> {
-              c.setName(event.getName());
-              c.setAddress(event.getAddress());
-              customerRepository.save(c);
-            });
+        .ifPresent(c -> {
+          c.setName(event.getName());
+          c.setAddress(event.getAddress());
+          customerRepository.save(c);
+        });
   }
 
   @EventHandler
@@ -80,21 +79,20 @@ public class CustomerRepositoryProjector {
     log.info("<=[E] Received an event: {}", event);
     customerRepository
         .findById(event.getCustomerId())
-        .ifPresent(
-            c -> {
-              Order order = new Order();
-              order.setId(event.getId());
-              order.setRestaurantName(event.getRestaurantName());
-              order.setStatus(event.getStatus());
-              order.setTotal(event.getTotal());
-              order.setCreatedAt(event.getCreatedAt());
-              order.setItems(
-                  event.getItems().stream()
-                      .map(i -> new OrderItem(i.getDishName(), i.getDishPrice(), i.getQuantity()))
-                      .collect(Collectors.toSet()));
-              order.setCustomer(c);
-              c.getOrders().add(order);
-              customerRepository.save(c);
-            });
+        .ifPresent(c -> {
+          Order order = new Order();
+          order.setId(event.getId());
+          order.setRestaurantName(event.getRestaurantName());
+          order.setStatus(event.getStatus());
+          order.setTotal(event.getTotal());
+          order.setCreatedAt(event.getCreatedAt());
+          order.setItems(
+              event.getItems().stream()
+                  .map(i -> new OrderItem(i.getDishName(), i.getDishPrice(), i.getQuantity()))
+                  .collect(Collectors.toSet()));
+          order.setCustomer(c);
+          c.getOrders().add(order);
+          customerRepository.save(c);
+        });
   }
 }

@@ -76,11 +76,10 @@ public class RestaurantRepositoryProjector {
     log.info("<=[E] Received an event: {}", event);
     restaurantRepository
         .findById(event.getId())
-        .ifPresent(
-            r -> {
-              r.setName(event.getName());
-              restaurantRepository.save(r);
-            });
+        .ifPresent(r -> {
+          r.setName(event.getName());
+          restaurantRepository.save(r);
+        });
   }
 
   @EventHandler
@@ -94,16 +93,15 @@ public class RestaurantRepositoryProjector {
     log.info("<=[E] Received an event: {}", event);
     restaurantRepository
         .findById(event.getRestaurantId())
-        .ifPresent(
-            r -> {
-              Dish dish = new Dish();
-              dish.setId(event.getDishId());
-              dish.setName(event.getDishName());
-              dish.setPrice(event.getDishPrice());
-              dish.setRestaurant(r);
-              r.getDishes().add(dish);
-              restaurantRepository.save(r);
-            });
+        .ifPresent(r -> {
+          Dish dish = new Dish();
+          dish.setId(event.getDishId());
+          dish.setName(event.getDishName());
+          dish.setPrice(event.getDishPrice());
+          dish.setRestaurant(r);
+          r.getDishes().add(dish);
+          restaurantRepository.save(r);
+        });
   }
 
   @EventHandler
@@ -111,17 +109,15 @@ public class RestaurantRepositoryProjector {
     log.info("<=[E] Received an event: {}", event);
     restaurantRepository
         .findById(event.getRestaurantId())
-        .ifPresent(
-            r ->
-                r.getDishes().stream()
-                    .filter(d -> d.getId().equals(event.getDishId()))
-                    .findAny()
-                    .ifPresent(
-                        d -> {
-                          d.setName(event.getDishName());
-                          d.setPrice(event.getDishPrice());
-                          restaurantRepository.save(r);
-                        }));
+        .ifPresent(r ->
+            r.getDishes().stream()
+                .filter(d -> d.getId().equals(event.getDishId()))
+                .findAny()
+                .ifPresent(d -> {
+                  d.setName(event.getDishName());
+                  d.setPrice(event.getDishPrice());
+                  restaurantRepository.save(r);
+                }));
   }
 
   @EventHandler
@@ -129,11 +125,10 @@ public class RestaurantRepositoryProjector {
     log.info("<=[E] Received an event: {}", event);
     restaurantRepository
         .findById(event.getRestaurantId())
-        .ifPresent(
-            r -> {
-              r.getDishes().removeIf(d -> d.getId().equals(event.getDishId()));
-              restaurantRepository.save(r);
-            });
+        .ifPresent(r -> {
+          r.getDishes().removeIf(d -> d.getId().equals(event.getDishId()));
+          restaurantRepository.save(r);
+        });
   }
 
   // -- Order Events
@@ -143,28 +138,23 @@ public class RestaurantRepositoryProjector {
     log.info("<=[E] Received an event: {}", event);
     restaurantRepository
         .findById(event.getRestaurantId())
-        .ifPresent(
-            r -> {
-              Order order = new Order();
-              order.setId(event.getId());
-              order.setCustomerName(event.getCustomerName());
-              order.setCustomerAddress(event.getCustomerAddress());
-              order.setStatus(event.getStatus());
-              order.setTotal(event.getTotal());
-              order.setCreatedAt(event.getCreatedAt());
-              order.setItems(
-                  event.getItems().stream()
-                      .map(
-                          i ->
-                              new OrderItem(
-                                  i.getDishId(),
-                                  i.getDishName(),
-                                  i.getDishPrice(),
-                                  i.getQuantity()))
-                      .collect(Collectors.toSet()));
-              order.setRestaurant(r);
-              r.getOrders().add(order);
-              restaurantRepository.save(r);
-            });
+        .ifPresent(r -> {
+          Order order = new Order();
+          order.setId(event.getId());
+          order.setCustomerName(event.getCustomerName());
+          order.setCustomerAddress(event.getCustomerAddress());
+          order.setStatus(event.getStatus());
+          order.setTotal(event.getTotal());
+          order.setCreatedAt(event.getCreatedAt());
+          order.setItems(
+              event.getItems().stream()
+                  .map(i ->
+                      new OrderItem(
+                          i.getDishId(), i.getDishName(), i.getDishPrice(), i.getQuantity()))
+                  .collect(Collectors.toSet()));
+          order.setRestaurant(r);
+          r.getOrders().add(order);
+          restaurantRepository.save(r);
+        });
   }
 }

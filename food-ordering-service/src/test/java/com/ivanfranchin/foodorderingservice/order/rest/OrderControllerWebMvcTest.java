@@ -104,14 +104,14 @@ class OrderControllerWebMvcTest {
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(
                         """
-                                {
-                                    "customerId": "%s",
-                                    "restaurantId": "%s",
-                                    "items": [
-                                        {"dishId": "%s", "quantity": 2}
-                                    ]
-                                }
-                                """
+                        {
+                            "customerId": "%s",
+                            "restaurantId": "%s",
+                            "items": [
+                                {"dishId": "%s", "quantity": 2}
+                            ]
+                        }
+                        """
                             .formatted(UUID.randomUUID(), UUID.randomUUID(), UUID.randomUUID())))
             .andExpect(request().asyncStarted())
             .andReturn();

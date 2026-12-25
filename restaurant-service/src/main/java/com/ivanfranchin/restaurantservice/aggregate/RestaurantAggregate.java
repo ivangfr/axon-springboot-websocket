@@ -122,11 +122,10 @@ public class RestaurantAggregate {
     this.dishes.stream()
         .filter(d -> d.getId().equals(event.getDishId()))
         .findAny()
-        .ifPresent(
-            d -> {
-              d.setName(event.getDishName());
-              d.setPrice(event.getDishPrice());
-            });
+        .ifPresent(d -> {
+          d.setName(event.getDishName());
+          d.setPrice(event.getDishPrice());
+        });
   }
 
   // -- Delete Restaurant Dish

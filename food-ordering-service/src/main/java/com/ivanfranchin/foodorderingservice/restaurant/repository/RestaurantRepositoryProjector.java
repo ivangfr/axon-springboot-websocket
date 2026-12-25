@@ -34,11 +34,10 @@ public class RestaurantRepositoryProjector {
     log.info("<=[E] Received an event: {}", event);
     restaurantRepository
         .findById(event.getId())
-        .ifPresent(
-            r -> {
-              r.setName(event.getName());
-              restaurantRepository.save(r);
-            });
+        .ifPresent(r -> {
+          r.setName(event.getName());
+          restaurantRepository.save(r);
+        });
   }
 
   @EventHandler
@@ -52,15 +51,14 @@ public class RestaurantRepositoryProjector {
     log.info("<=[E] Received an event: {}", event);
     restaurantRepository
         .findById(event.getRestaurantId())
-        .ifPresent(
-            r -> {
-              Dish dish = new Dish();
-              dish.setId(event.getDishId());
-              dish.setName(event.getDishName());
-              dish.setPrice(event.getDishPrice());
-              r.getDishes().add(dish);
-              restaurantRepository.save(r);
-            });
+        .ifPresent(r -> {
+          Dish dish = new Dish();
+          dish.setId(event.getDishId());
+          dish.setName(event.getDishName());
+          dish.setPrice(event.getDishPrice());
+          r.getDishes().add(dish);
+          restaurantRepository.save(r);
+        });
   }
 
   @EventHandler
@@ -68,17 +66,15 @@ public class RestaurantRepositoryProjector {
     log.info("<=[E] Received an event: {}", event);
     restaurantRepository
         .findById(event.getRestaurantId())
-        .ifPresent(
-            r ->
-                r.getDishes().stream()
-                    .filter(d -> d.getId().equals(event.getDishId()))
-                    .findAny()
-                    .ifPresent(
-                        d -> {
-                          d.setName(event.getDishName());
-                          d.setPrice(event.getDishPrice());
-                          restaurantRepository.save(r);
-                        }));
+        .ifPresent(r ->
+            r.getDishes().stream()
+                .filter(d -> d.getId().equals(event.getDishId()))
+                .findAny()
+                .ifPresent(d -> {
+                  d.setName(event.getDishName());
+                  d.setPrice(event.getDishPrice());
+                  restaurantRepository.save(r);
+                }));
   }
 
   @EventHandler
@@ -86,10 +82,9 @@ public class RestaurantRepositoryProjector {
     log.info("<=[E] Received an event: {}", event);
     restaurantRepository
         .findById(event.getRestaurantId())
-        .ifPresent(
-            r -> {
-              r.getDishes().removeIf(d -> d.getId().equals(event.getDishId()));
-              restaurantRepository.save(r);
-            });
+        .ifPresent(r -> {
+          r.getDishes().removeIf(d -> d.getId().equals(event.getDishId()));
+          restaurantRepository.save(r);
+        });
   }
 }
