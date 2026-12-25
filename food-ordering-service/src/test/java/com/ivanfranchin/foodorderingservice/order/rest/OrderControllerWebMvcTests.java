@@ -32,7 +32,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
 @WebMvcTest(OrderController.class)
-class OrderControllerWebMvcTest {
+class OrderControllerWebMvcTests {
 
   @Autowired private MockMvc mockMvc;
 

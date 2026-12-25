@@ -16,7 +16,7 @@ import org.springframework.boot.testcontainers.context.ImportTestcontainers;
 
 @DataJpaTest
 @ImportTestcontainers(MySQLTestcontainers.class)
-class OrderRepositoryJpaTest {
+class OrderRepositoryJpaTests {
 
   @Autowired private OrderRepository orderRepository;
 

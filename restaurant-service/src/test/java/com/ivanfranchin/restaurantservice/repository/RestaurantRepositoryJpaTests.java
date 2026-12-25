@@ -16,7 +16,7 @@ import org.springframework.boot.testcontainers.context.ImportTestcontainers;
 
 @DataJpaTest
 @ImportTestcontainers(PostgreSQLTestcontainers.class)
-class RestaurantRepositoryJpaTest {
+class RestaurantRepositoryJpaTests {
 
   @Autowired private RestaurantRepository restaurantRepository;
 

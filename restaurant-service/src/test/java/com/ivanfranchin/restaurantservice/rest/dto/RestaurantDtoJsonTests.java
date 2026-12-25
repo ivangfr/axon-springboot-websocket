@@ -12,7 +12,7 @@ import org.springframework.boot.test.json.JacksonTester;
 import org.springframework.boot.test.json.JsonContent;
 
 @JsonTest
-class RestaurantDtoJsonTest {
+class RestaurantDtoJsonTests {
 
   @Autowired private JacksonTester<AddRestaurantRequest> addRestaurantRequestJson;
 

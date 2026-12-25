@@ -37,7 +37,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
 @WebMvcTest(CustomerController.class)
-class CustomerControllerWebMvcTest {
+class CustomerControllerWebMvcTests {
 
   @Autowired private MockMvc mockMvc;
 

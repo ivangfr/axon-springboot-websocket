@@ -1,14 +1,32 @@
 package com.ivanfranchin.foodorderingservice.restaurant.service;
 
+import com.ivanfranchin.foodorderingservice.restaurant.exception.DishNotFoundException;
+import com.ivanfranchin.foodorderingservice.restaurant.exception.RestaurantNotFoundException;
 import com.ivanfranchin.foodorderingservice.restaurant.model.Dish;
 import com.ivanfranchin.foodorderingservice.restaurant.model.Restaurant;
+import com.ivanfranchin.foodorderingservice.restaurant.repository.RestaurantRepository;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
-public interface RestaurantService {
+@RequiredArgsConstructor
+@Service
+public class RestaurantService {
 
-  Restaurant validateAndGetRestaurant(String id);
+  private final RestaurantRepository restaurantRepository;
 
-  Dish validateAndGetRestaurantDish(String restaurantId, String dishId);
+  public Restaurant validateAndGetRestaurant(String id) {
+    return restaurantRepository.findById(id).orElseThrow(() -> new RestaurantNotFoundException(id));
+  }
 
-  List<Restaurant> getRestaurants();
+  public Dish validateAndGetRestaurantDish(String restaurantId, String dishId) {
+    return validateAndGetRestaurant(restaurantId).getDishes().stream()
+        .filter(d -> d.getId().equals(dishId))
+        .findAny()
+        .orElseThrow(() -> new DishNotFoundException(dishId));
+  }
+
+  public List<Restaurant> getRestaurants() {
+    return restaurantRepository.findAll();
+  }
 }

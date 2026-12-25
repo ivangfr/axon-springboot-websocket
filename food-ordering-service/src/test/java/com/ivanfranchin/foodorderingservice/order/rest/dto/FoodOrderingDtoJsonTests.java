@@ -15,7 +15,7 @@ import org.springframework.boot.test.json.JacksonTester;
 import org.springframework.boot.test.json.JsonContent;
 
 @JsonTest
-class FoodOrderingDtoJsonTest {
+class FoodOrderingDtoJsonTests {
 
   @Autowired private JacksonTester<CreateOrderRequest> createOrderRequestJson;
 
